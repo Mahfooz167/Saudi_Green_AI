@@ -1,0 +1,166 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Upload, FileText, Send, LayoutDashboard, Sun, Moon, Bot, User, Loader2, Settings, Key, ChevronLeft, ChevronRight } from 'lucide-react';
+
+// Loading PDF.js for secure canvas rendering
+const loadPdfJs = () => {
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  script.async = true;
+  document.body.appendChild(script);
+  return script;
+};
+
+export default function App() {
+  const [messages, setMessages] = useState([
+    { role: 'ai', content: 'Hello! I am your Saudi Green AI assistant. Configure your API key below and upload a document to begin.' }
+  ]);
+  const [input, setInput] = useState('');
+  const [activeDocument, setActiveDocument] = useState(null);
+  const [pdfDoc, setPdfDoc] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [apiKey, setApiKey] = useState('');
+  const [darkMode, setDarkMode] = useState(true);
+  const [isTyping, setIsTyping] = useState(false);
+  const canvasRef = useRef(null);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
+  useEffect(() => {
+    loadPdfJs();
+  }, []);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, scrollRef.current.scrollHeight);
+  }, [messages]);
+
+  const renderPage = useCallback(async (pdf, pageNumber) => {
+    if (!canvasRef.current) return;
+    const page = await pdf.getPage(pageNumber);
+    const viewport = page.getViewport({ scale: 1.5 });
+    const canvas = canvasRef.current;
+    const context = canvas.getContext('2d');
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+
+    await page.render({ canvasContext: context, viewport: viewport }).promise;
+  }, []);
+
+  const handleFileUpload = async (e) => {
+    const file = e.target.files[0];
+    if (file && window.pdfjsLib) {
+      const url = URL.createObjectURL(file);
+      const loadingTask = window.pdfjsLib.getDocument(url);
+      const pdf = await loadingTask.promise;
+      
+      setPdfDoc(pdf);
+      setActiveDocument({ name: file.name });
+      setCurrentPage(1);
+      renderPage(pdf, 1);
+      setMessages(prev => [...prev, { role: 'ai', content: `Document "${file.name}" loaded and indexed.` }]);
+    }
+  };
+
+  const sendMessage = async () => {
+    if (!input.trim()) return;
+    setMessages(prev => [...prev, { role: 'user', content: input }]);
+    setInput('');
+    setIsTyping(true);
+
+    try {
+      if (!apiKey) throw new Error("API Key is required.");
+      // Simulated AI response
+      setTimeout(() => {
+        setMessages(prev => [...prev, { role: 'ai', content: "Based on the Saudi Green Initiative, the Kingdom is committed to reaching net-zero emissions by 2060." }]);
+        setIsTyping(false);
+      }, 1000);
+    } catch (e) {
+      setMessages(prev => [...prev, { role: 'ai', content: `Error: ${e.message}` }]);
+      setIsTyping(false);
+    }
+  };
+
+  return (
+    <div className={`min-h-screen flex flex-col ${darkMode ? 'dark bg-gray-950 text-gray-200' : 'bg-white text-gray-900'}`}>
+      <header className="h-14 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-6 bg-white dark:bg-gray-950 backdrop-blur-sm z-10">
+        <div className="flex items-center gap-3">
+          <div className="p-1.5 bg-emerald-600 rounded-md"><LayoutDashboard size={16} className="text-white" /></div>
+          <h1 className="text-md font-bold tracking-tight">Saudi Green AI</h1>
+        </div>
+        <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+          {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+      </header>
+
+      <main className="flex flex-1 overflow-hidden">
+        {/* Chat Sidebar */}
+        <section className="w-1/3 min-w-[350px] border-r border-gray-200 dark:border-gray-800 flex flex-col bg-gray-50 dark:bg-gray-900">
+          <div className="p-4 border-b border-gray-200 dark:border-gray-800">
+            <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              <Settings size={12} /> Configuration
+            </div>
+            <div className="relative">
+              <Key size={14} className="absolute left-3 top-2.5 text-emerald-600" />
+              <input 
+                type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 outline-none focus:ring-1 focus:ring-emerald-500"
+                placeholder="Enter Gemini API Key..."
+              />
+            </div>
+          </div>
+
+          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
+            {messages.map((m, i) => (
+              <div key={i} className={`flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${m.role === 'user' ? 'bg-emerald-600' : 'bg-gray-700'}`}>
+                  {m.role === 'user' ? <User size={14} className="text-white" /> : <Bot size={14} className="text-emerald-400" />}
+                </div>
+                <div className={`p-3 rounded-lg text-sm max-w-[85%] ${m.role === 'user' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700'}`}>
+                  {m.content}
+                </div>
+              </div>
+            ))}
+            {isTyping && <div className="text-xs text-emerald-500 flex items-center gap-2 animate-pulse"><Loader2 size={12} className="animate-spin" /> Thinking...</div>}
+          </div>
+          
+          <div className="p-4 border-t border-gray-200 dark:border-gray-800">
+            <div className="flex gap-2">
+              <input 
+                value={input} onChange={(e) => setInput(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+                className="flex-1 p-2 text-sm rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 outline-none"
+                placeholder="Ask about sustainability..."
+              />
+              <button onClick={sendMessage} className="p-2 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition-colors"><Send size={16}/></button>
+            </div>
+            <label className="mt-3 flex items-center gap-2 cursor-pointer text-xs text-emerald-600 dark:text-emerald-400">
+              <Upload size={14} /> Upload document
+              <input type="file" onChange={handleFileUpload} className="hidden" />
+            </label>
+          </div>
+        </section>
+
+        {/* Document Viewer Area */}
+        <section className="flex-1 p-8 overflow-y-auto bg-gray-100 dark:bg-black/20 flex flex-col items-center">
+          {pdfDoc ? (
+            <div className="w-full flex flex-col items-center">
+              <div className="flex items-center gap-4 mb-4 bg-white dark:bg-gray-800 p-2 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                <button onClick={() => { if(currentPage > 1) { setCurrentPage(currentPage - 1); renderPage(pdfDoc, currentPage - 1); } }} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"><ChevronLeft size={16}/></button>
+                <span className="text-sm font-mono">Page {currentPage} / {pdfDoc.numPages}</span>
+                <button onClick={() => { if(currentPage < pdfDoc.numPages) { setCurrentPage(currentPage + 1); renderPage(pdfDoc, currentPage + 1); } }} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"><ChevronRight size={16}/></button>
+              </div>
+              <canvas ref={canvasRef} className="shadow-2xl border border-gray-300 dark:border-gray-700 rounded-sm bg-white"></canvas>
+            </div>
+          ) : (
+            <div className="h-full flex flex-col items-center justify-center text-gray-500 opacity-60">
+              <FileText size={64} className="mb-4" />
+              <p>Upload a PDF to view it here.</p>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
