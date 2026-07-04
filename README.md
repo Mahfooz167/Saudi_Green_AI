@@ -1,8 +1,6 @@
 # 🇸🇦 Saudi Green AI
 
-An AI-powered PDF document assistant built with **React**, **Tailwind CSS**, and **PDF.js**. Saudi Green AI enables users to securely upload PDF documents, browse them page by page, and interact with an AI chatbot to ask sustainability-related questions inspired by the **Saudi Green Initiative**.
-
-> 🚀 Built as a modern AI document assistant with a clean dashboard, responsive design, and secure PDF rendering. :contentReference[oaicite:0]{index=0}
+An AI-powered PDF document assistant built with **React**, **Tailwind CSS**, and **PDF.js**. Saudi Green AI enables users to securely upload PDF documents, browse them page by page, and interact with an AI chatbot to ask sustainability-related questions inspired by the Saudi Green Initiative.
 
 ---
 
@@ -31,18 +29,6 @@ https://vercel.com/md-mahfooz-alam-ansaris-projects/saudi-green-ai
 
 ---
 
-## 🖼️ Preview
-
-> Add screenshots here
-
-```
-/screenshots/home.png
-/screenshots/chat.png
-/screenshots/document-viewer.png
-```
-
----
-
 # 🛠 Tech Stack
 
 | Technology | Description |
@@ -58,7 +44,7 @@ https://vercel.com/md-mahfooz-alam-ansaris-projects/saudi-green-ai
 
 # 📂 Project Structure
 
-```
+```text
 Saudi-Green-AI
 │
 ├── public/
@@ -78,31 +64,31 @@ Saudi-Green-AI
 
 # 🚀 Installation
 
-Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/Mahfooz167/saudi-green-ai.git
 ```
 
-Move into the project folder
+### Navigate to the project folder
 
 ```bash
 cd saudi-green-ai
 ```
 
-Install dependencies
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-Run the development server
+### Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open your browser
+Open your browser and visit:
 
 ```
 http://localhost:5173
@@ -110,13 +96,15 @@ http://localhost:5173
 
 ---
 
-# 📦 Required Packages
+# 📦 Dependencies
+
+Install all required dependencies:
 
 ```bash
 npm install
 ```
 
-or install manually
+Or install individually:
 
 ```bash
 npm install react
@@ -127,82 +115,77 @@ npm install lucide-react
 
 # 🔑 Configuration
 
-This project uses a **Google Gemini API Key**.
+This project is designed to work with a **Google Gemini API Key**.
 
-1. Open Google AI Studio.
-2. Generate your API key.
-3. Paste the key into the application.
-4. Upload a PDF.
-5. Start chatting.
+### Steps
 
-> **Current Version:** AI responses are simulated. Replace the placeholder response with actual Gemini API integration.
+1. Visit Google AI Studio.
+2. Generate a Gemini API Key.
+3. Enter the API key in the application.
+4. Upload a PDF document.
+5. Start chatting with the AI assistant.
+
+> **Note:** The current version uses a simulated AI response. Replace the placeholder response with actual Gemini API integration for production use.
 
 ---
 
-# 📄 Uploading Documents
+# 📄 Document Upload
 
-Click
+Upload any PDF document using the **Upload Document** button.
 
-```
-Upload Document
-```
+Once uploaded, the application automatically:
 
-Choose any PDF document.
-
-The application automatically
-
-- Loads the PDF
-- Renders it securely
-- Displays the first page
-- Allows page navigation
+- Loads the document
+- Renders the first page securely
+- Enables page-by-page navigation
+- Displays the document inside the viewer
 
 ---
 
 # 💬 Chat Example
 
-User
+**User**
 
-```
+```text
 What are the goals of the Saudi Green Initiative?
 ```
 
-AI
+**AI**
 
-```
+```text
 Based on the Saudi Green Initiative, the Kingdom is committed to reaching net-zero emissions by 2060.
 ```
 
 ---
 
-# 🌙 Dark Mode
-
-The application includes
-
-- Dark Mode
-- Light Mode
-
-Switch instantly using the icon in the navigation bar.
-
----
-
-# 📖 PDF Viewer
-
-Features include
+# 📖 PDF Viewer Features
 
 - Previous Page
 - Next Page
 - Current Page Number
-- Total Pages
+- Total Number of Pages
 - High-quality Canvas Rendering
+- Secure PDF.js Integration
+
+---
+
+# 🌙 Theme Support
+
+The application supports:
+
+- 🌞 Light Mode
+- 🌙 Dark Mode
+
+Switch themes instantly using the toggle button in the navigation bar.
 
 ---
 
 # 🔒 Security
 
-- API keys are entered locally.
-- No backend storage.
-- Secure Canvas rendering using PDF.js.
-- No PDF data is stored permanently.
+- API keys remain local to the browser.
+- Documents are rendered securely using PDF.js.
+- No uploaded files are stored on a backend.
+- Canvas rendering helps protect document content.
 
 ---
 
@@ -210,72 +193,43 @@ Features include
 
 - ✅ Google Gemini API Integration
 - ✅ Retrieval-Augmented Generation (RAG)
-- ✅ Semantic Search
-- ✅ AI Document Summarization
+- ✅ Semantic Document Search
+- ✅ AI-powered Document Summarization
 - ✅ Chat History
 - ✅ OCR Support
 - ✅ Highlight Answer Sources
 - ✅ Multi-language Support
 - ✅ Voice Assistant
-- ✅ Export Chat to PDF
-- ✅ Cloud Storage
-- ✅ Authentication
-
----
-
-# 📸 Screenshots
-
-Add screenshots inside
-
-```
-/screenshots
-```
-
-Example
-
-```
-README.md
-screenshots/
-    home.png
-    chat.png
-    upload.png
-```
-
-Then display them
-
-```markdown
-![Home](screenshots/home.png)
-
-![Chat](screenshots/chat.png)
-
-![Viewer](screenshots/upload.png)
-```
+- ✅ Export Conversations to PDF
+- ✅ Cloud Document Storage
+- ✅ User Authentication
 
 ---
 
 # 🤝 Contributing
 
-Contributions are welcome.
+Contributions are welcome!
 
-Fork the repository
+1. Fork this repository.
+2. Create a feature branch.
 
 ```bash
 git checkout -b feature-name
 ```
 
-Commit
+3. Commit your changes.
 
 ```bash
-git commit -m "Added new feature"
+git commit -m "Add new feature"
 ```
 
-Push
+4. Push your branch.
 
 ```bash
 git push origin feature-name
 ```
 
-Open a Pull Request.
+5. Open a Pull Request.
 
 ---
 
@@ -289,44 +243,42 @@ This project is licensed under the **MIT License**.
 
 **Md Mahfooz Alam Ansari**
 
-**GitHub**
-
+**GitHub:**  
 https://github.com/Mahfooz167
 
-**LinkedIn**
-
+**LinkedIn:**  
 https://www.linkedin.com/in/mdmahfoozalamansari/
-
----
-
-# ⭐ Show Your Support
-
-If you found this project helpful,
-
-⭐ Star this repository
-
-🍴 Fork it
-
-📢 Share it with others
 
 ---
 
 # 📧 Contact
 
-For suggestions or collaboration:
+For suggestions, feedback, or collaboration:
 
-📩 Email: ansarimahfooz167@gmail.com
+**Email:** ansarimahfooz167@gmail.com
 
-💼 LinkedIn:
+**LinkedIn:**  
 https://www.linkedin.com/in/mdmahfoozalamansari/
 
-🐙 GitHub:
+**GitHub:**  
 https://github.com/Mahfooz167
+
+---
+
+# ⭐ Support
+
+If you found this project helpful, please consider:
+
+- ⭐ Starring the repository
+- 🍴 Forking the project
+- 📢 Sharing it with others
+
+Your support is greatly appreciated!
 
 ---
 
 # 🚀 Project Status
 
-🟢 Active Development
+🟢 **Active Development**
 
-More AI-powered features and RAG capabilities are coming soon.
+Upcoming releases will include real AI integration, RAG capabilities, document search, and advanced conversational features.
